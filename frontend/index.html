@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bookoffee — Oficinas & Eventos</title>
+
+<link rel="stylesheet" href="styles.css">
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="mark"><img src="./assets/booook.png" alt="Bookoffee logo"></div>
+    <div>
+      <h1>Bookoffee</h1>
+      <div class="muted">Library · Café · Cozy</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn" onclick="openCreate()">Criar evento</button>
+    <button class="btn" onclick="location.reload()">Atualizar</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <h2 style="margin:0">Oficinas & Eventos</h2>
+        <div class="muted">Inscreva-se nas atividades e acompanhe a agenda do Bookoffee.</div>
+      </div>
+      <div class="muted">Total: <span id="count">0</span></div>
+    </div>
+
+    <div class="searchRow">
+      <input id="q" type="text" placeholder="Pesquisar por título ou local..." oninput="renderEvents()" />
+      <select id="filterDate" onchange="renderEvents()">
+        <option value="">Todas as datas</option>
+        <option value="upcoming">Próximas</option>
+        <option value="past">Passadas</option>
+      </select>
+    </div>
+
+    <div id="eventsGrid" class="events-grid" aria-live="polite"></div>
+  </section>
+
+  <aside class="card">
+    <h3 style="margin-top:0">Próximos destaques</h3>
+    <div id="sideList" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div>
+
+    <hr>
+
+    <div>
+      <h4 style="margin:0 0 8px 0">Inscrição rápida</h4>
+      <div class="muted" style="margin-bottom:8px">Clique em "Inscrever-se" em qualquer evento para abrir o formulário.</div>
+      <div style="text-align:center;margin-top:8px">
+        <button class="btn" onclick="openCreate()">Quero criar uma oficina</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>© Bookoffee — protótipo | & equipe</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
